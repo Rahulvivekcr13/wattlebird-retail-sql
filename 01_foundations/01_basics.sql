@@ -21,8 +21,9 @@ LIMIT 10;
 -- Q2. Which states and territories do we have stores in?
 -- Why: marketing wants to know where local ads make sense.
 
-SELECT DISTINCT state 
-FROM stores; 
+SELECT DISTINCT state
+FROM stores
+ORDER BY state;
 
 -- Finding: our 19 stores cover all 8 Australian states and territories.
 -- Why it matters: a national campaign makes sense, because every state

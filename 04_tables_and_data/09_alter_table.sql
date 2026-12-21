@@ -1,3 +1,7 @@
+-- ============================================================
+-- Wattlebird Home & Garden | Topic 9: ALTER TABLE
+-- Add, drop and rename columns, change data types, constraints
+-- ============================================================
 -- Q25. Update the workshop_bookings table for the new booking form.
 -- Why: the form now asks for the instructor, needs longer workshop
 -- names, and shows the price as a total.
@@ -6,7 +10,7 @@ USE wattlebird_analytics;
 ALTER TABLE workshop_bookings
 ADD COLUMN instructor_name VARCHAR(50) AFTER workshop_date, 
 ADD COLUMN notes VARCHAR(100),
-MODIFY COLUMN workshop_name VARCHAR(100); 
+MODIFY COLUMN workshop_name VARCHAR(100) NOT NULL;
 
 
 SELECT * FROM workshop_bookings;
@@ -55,4 +59,7 @@ WHERE table_schema = 'wattlebird_analytics'
   AND table_name = 'workshop_bookings'
 ORDER BY constraint_type, constraint_name;
 
-
+-- Result: the table has 7 named constraints, including two new CHECK
+-- rules and a UNIQUE rule across three columns.
+-- Why it matters: rules can change as the business changes, without
+-- rebuilding the table or losing bookings.
